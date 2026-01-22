@@ -1,0 +1,26 @@
+{
+  "name": "gherk-django-server",
+  "version": "0.1.0",
+  "description": "Django REST API starter template with JWT auth, testing, coverage, and quality gates",
+  "scripts": {
+    "prepare": "husky install",
+    "version": "python scripts/update_version.py && git add backend/core/version.py",
+    "release:patch": "npm version patch -m \"chore: release v%s\"",
+    "release:minor": "npm version minor -m \"chore: release v%s\"",
+    "release:major": "npm version major -m \"chore: release v%s\""
+  },
+  "keywords": [
+    "django",
+    "rest-api",
+    "jwt",
+    "authentication",
+    "starter-template"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@commitlint/cli": "^18.4.3",
+    "@commitlint/config-conventional": "^18.4.3",
+    "husky": "^8.0.3"
+  }
+}

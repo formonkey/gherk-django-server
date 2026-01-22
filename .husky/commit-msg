@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Validate commit message format
+npx --no -- commitlint --edit "$1"
+
+# Auto-bump version based on commit type
+bash scripts/bump-version.sh "$1"

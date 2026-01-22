@@ -1,0 +1,22 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Run linting
+echo "📝 Linting Python code..."
+ruff check backend/ || exit 1
+
+# Run type checking
+echo "🔎 Type checking..."
+mypy backend/ || exit 1
+
+# Run tests with coverage
+echo "🧪 Running tests..."
+pytest || exit 1
+
+# Check coverage threshold
+echo "📊 Checking coverage..."
+python scripts/check_coverage.py || exit 1
+
+echo "✅ Pre-commit checks passed!"
